@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Panel — College Helpdesk</title>
+  <link rel="stylesheet" href="/static/style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+</head>
+<body class="admin-body">
+
+<!-- ─── Header ──────────────────────────────────────────────────────────── -->
+<header class="header">
+  <div class="header-inner">
+    <div class="header-left">
+      <div class="bot-avatar">⚙️</div>
+      <div>
+        <h1 class="header-title">Admin Panel</h1>
+        <span class="header-status">Manage FAQs &amp; Queries</span>
+      </div>
+    </div>
+    <nav class="header-nav">
+      <a href="/">Chat</a>
+      <a href="/admin-panel/" class="active">Admin Panel</a>
+    </nav>
+  </div>
+</header>
+
+<div class="admin-layout">
+
+  <!-- ─── Left: Add FAQ form ───────────────────────────────────────────── -->
+  <section class="admin-card">
+    <h2 class="card-title">➕ Add New FAQ</h2>
+
+    <div class="form-group">
+      <label>Question</label>
+      <input type="text" id="faqQuestion" placeholder="e.g. What is the fee structure?" />
+    </div>
+
+    <div class="form-group">
+      <label>Answer</label>
+      <textarea id="faqAnswer" rows="5" placeholder="Provide a clear, helpful answer…"></textarea>
+    </div>
+
+    <div class="form-group">
+      <label>Keywords <span class="hint">(comma-separated, auto-generated if blank)</span></label>
+      <input type="text" id="faqKeywords" placeholder="fee, fees, payment, scholarship" />
+    </div>
+
+    <div class="form-group">
+      <label>Category</label>
+      <select id="faqCategory">
+        <option value="general">General</option>
+        <option value="admissions">Admissions</option>
+        <option value="finance">Finance</option>
+        <option value="academics">Academics</option>
+        <option value="placement">Placement</option>
+        <option value="facilities">Facilities</option>
+        <option value="activities">Activities</option>
+      </select>
+    </div>
+
+    <button class="btn-primary" onclick="addFAQ()">Add FAQ</button>
+    <div id="faqMsg" class="status-msg"></div>
+
+    <hr class="divider"/>
+
+    <button class="btn-secondary" onclick="seedFAQs()">🌱 Seed Default FAQs</button>
+    <p class="hint-text">Only use this on first run to populate sample data.</p>
+  </section>
+
+  <!-- ─── Right: FAQ list & Unanswered queries ────────────────────────── -->
+  <div class="admin-right">
+
+    <!-- FAQ list -->
+    <section class="admin-card">
+      <div class="card-header-row">
+        <h2 class="card-title">📋 All FAQs</h2>
+        <button class="btn-sm" onclick="loadFAQs()">🔄 Refresh</button>
+      </div>
+      <div id="faqList" class="item-list">
+        <p class="loading-text">Loading…</p>
+      </div>
+    </section>
+
+    <!-- Unanswered queries -->
+    <section class="admin-card">
+      <div class="card-header-row">
+        <h2 class="card-title">❓ Unanswered Queries</h2>
+        <button class="btn-sm" onclick="loadUnanswered()">🔄 Refresh</button>
+      </div>
+      <div id="unansweredList" class="item-list">
+        <p class="loading-text">Loading…</p>
+      </div>
+    </section>
+
+  </div>
+</div>
+
+<script src="/static/admin.js"></script>
+</body>
+</html>

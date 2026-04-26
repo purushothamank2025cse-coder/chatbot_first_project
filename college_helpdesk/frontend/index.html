@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>College Helpdesk Chatbot</title>
+  <link rel="stylesheet" href="/static/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+<!-- ─── Header ──────────────────────────────────────────────────────────── -->
+<header class="header">
+  <div class="header-inner">
+    <div class="header-left">
+      <div class="bot-avatar">🎓</div>
+      <div>
+        <h1 class="header-title">College Helpdesk</h1>
+        <span class="header-status">● Online — Ask me anything!</span>
+      </div>
+    </div>
+    <nav class="header-nav">
+      <a href="/">Chat</a>
+      <a href="/admin-panel/">Admin Panel</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ─── Suggestion chips ─────────────────────────────────────────────────── -->
+<section class="suggestions">
+  <p class="suggestions-label">Quick questions:</p>
+  <div class="chip-row">
+    <button class="chip" onclick="sendChip('Admission process')">🎓 Admission</button>
+    <button class="chip" onclick="sendChip('Fees details')">💰 Fees</button>
+    <button class="chip" onclick="sendChip('Exam timetable')">📅 Timetable</button>
+    <button class="chip" onclick="sendChip('Placement information')">🏢 Placement</button>
+    <button class="chip" onclick="sendChip('Hostel facilities')">🏠 Hostel</button>
+    <button class="chip" onclick="sendChip('Library')">📚 Library</button>
+    <button class="chip" onclick="sendChip('Contact college')">📞 Contact</button>
+  </div>
+</section>
+
+<!-- ─── Chat window ──────────────────────────────────────────────────────── -->
+<main class="chat-container">
+  <div class="chat-window" id="chatWindow">
+    <!-- Welcome message injected by JS -->
+  </div>
+
+  <div class="input-area">
+    <input
+      type="text"
+      id="userInput"
+      class="input-box"
+      placeholder="Type your question here…"
+      autocomplete="off"
+    />
+    <button class="send-btn" id="sendBtn" onclick="sendMessage()">
+      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
+           fill="none" stroke="currentColor" stroke-width="2.5"
+           stroke-linecap="round" stroke-linejoin="round">
+        <line x1="22" y1="2" x2="11" y2="13"></line>
+        <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+      </svg>
+    </button>
+  </div>
+</main>
+
+<script src="/static/script.js"></script>
+</body>
+</html>
